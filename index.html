@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lipika Muni | Team Product Lead & Enterprise Data/AI Platforms</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        brand: {
+                            sky: '#0284C7',
+                            teal: '#0D9488',
+                            slate: '#475569'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Subtle gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom subtle grid pattern for hero */
+        .hero-grid {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900">
+
+    <!-- Toast Notification for Clipboard Copy -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-xl bg-navy px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
+        <svg class="h-4 w-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message">Copied to clipboard</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+            <a href="#" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-navy">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-sm font-bold text-white shadow-sm">
+                    LM
+                </span>
+                <span>Lipika Muni</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+                <a href="#about" class="transition hover:text-brand-sky">About</a>
+                <a href="#impact" class="transition hover:text-brand-sky">Impact</a>
+                <a href="#skills" class="transition hover:text-brand-sky">Skills</a>
+                <a href="#experience" class="transition hover:text-brand-sky">Experience</a>
+                <a href="#education" class="transition hover:text-brand-sky">Education</a>
+                <a href="#contact" class="rounded-lg bg-navy px-4 py-2 text-white transition hover:bg-slate-800">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+            <nav class="flex flex-col space-y-3 text-sm font-medium text-slate-700">
+                <a href="#about" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-brand-sky">About</a>
+                <a href="#impact" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-brand-sky">Impact</a>
+                <a href="#skills" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-brand-sky">Skills</a>
+                <a href="#experience" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-brand-sky">Experience</a>
+                <a href="#education" class="mobile-link rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-brand-sky">Education</a>
+                <a href="#contact" class="mobile-link rounded-lg bg-navy px-3 py-2.5 text-center text-white">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-200/80 bg-white">
+        <div class="hero-grid pointer-events-none absolute inset-0 opacity-40"></div>
+        <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+            <div class="max-w-4xl">
+                <!-- Location & Status Badge -->
+                <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
+                    <span class="h-2 w-2 rounded-full bg-brand-teal"></span>
+                    <span>Hyderabad, India</span>
+                    <span class="text-slate-300">|</span>
+                    <span class="text-brand-sky">VP – Product Owner @ JPMorgan Chase</span>
+                </div>
+
+                <!-- Name -->
+                <h1 class="text-4xl font-extrabold tracking-tight text-navy sm:text-5xl lg:text-6xl">
+                    Lipika Muni
+                </h1>
+
+                <!-- Title -->
+                <p class="mt-4 text-lg font-semibold tracking-wide text-slate-700 sm:text-xl">
+                    Team Product Lead <span class="mx-1.5 text-slate-300">|</span>
+                    Senior Product Owner <span class="mx-1.5 text-slate-300">|</span>
+                    <span class="gradient-text">Enterprise Data & AI Platforms</span>
+                </p>
+
+                <!-- Tagline -->
+                <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                    16+ years in regulated financial services, aligning multi-team product vision, OKR delivery, and governed technology modernisation to turn complex enterprise data ecosystems into measurable business value.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                    <a href="mailto:lipika.muni@gmail.com" class="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        lipika.muni@gmail.com
+                    </a>
+                    <a href="tel:+918106736827" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-navy shadow-sm transition hover:border-brand-sky hover:text-brand-sky">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        +91-8106736827
+                    </a>
+                    <a href="https://www.linkedin.com/in/lipika-muni-337109156" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-[#0A66C2] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#004182]">
+                        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <button onclick="copyText('lipika.muni@gmail.com', 'Email copied to clipboard!')" class="inline-flex items-center gap-1.5 rounded-xl border border-transparent bg-slate-100 px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-200">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        Copy Email
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics / Highlights Strip -->
+    <section class="border-b border-slate-200 bg-navy text-white">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 text-center">
+                    <div class="text-2xl font-extrabold text-sky-400 sm:text-3xl">16+</div>
+                    <div class="mt-1.5 text-xs font-medium leading-snug text-slate-300">Years in Regulated Financial Services</div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 text-center">
+                    <div class="text-2xl font-extrabold text-teal-400 sm:text-3xl">$255.6MM</div>
+                    <div class="mt-1.5 text-xs font-medium leading-snug text-slate-300">Business Value Enabled (5 AI/ML Use Cases)</div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 text-center">
+                    <div class="text-2xl font-extrabold text-sky-400 sm:text-3xl">1 Wk → 1 Day</div>
+                    <div class="mt-1.5 text-xs font-medium leading-snug text-slate-300">Customer Onboarding Turnaround</div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 text-center">
+                    <div class="text-2xl font-extrabold text-teal-400 sm:text-3xl">500+</div>
+                    <div class="mt-1.5 text-xs font-medium leading-snug text-slate-300">Enterprise Datasets Migrated to AWS</div>
+                </div>
+                <div class="col-span-2 rounded-xl border border-slate-800 bg-slate-900/60 p-5 text-center sm:col-span-1">
+                    <div class="text-2xl font-extrabold text-sky-400 sm:text-3xl">8</div>
+                    <div class="mt-1.5 text-xs font-medium leading-snug text-slate-300">Delivery Pods Led</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Bio / About Section -->
+    <section id="about" class="py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal grid gap-10 lg:grid-cols-12 lg:items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-sky">Executive Bio</span>
+                    <h2 class="mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                        Driving governed AI & data platform modernisation at enterprise scale.
+                    </h2>
+                    <div class="mt-6 h-1 w-16 rounded-full bg-gradient-to-r from-brand-sky to-brand-teal"></div>
+                </div>
+                <div class="space-y-5 text-base leading-relaxed text-slate-600 lg:col-span-7">
+                    <p>
+                        I am a <strong class="font-semibold text-navy">Vice President and Product Owner for JPMorgan Chase’s CCB Data Lake</strong>, leading product vision, roadmaps, and delivery outcomes across <strong class="font-semibold text-navy">8 delivery pods</strong>. With over 16 years in regulated financial services, I bridge enterprise technology strategy with disciplined execution.
+                    </p>
+                    <p>
+                        My leadership approach pairs <strong class="font-semibold text-navy">benefits realisation reporting</strong>, <strong class="font-semibold text-navy">resilience and change governance</strong>, and <strong class="font-semibold text-navy">executive storytelling</strong> with measurable commercial impact—accelerating self-service onboarding from one week to one day, enabling five AI/ML use cases worth $255.6MM, and migrating 500+ enterprise datasets to AWS.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Product & Business Impact -->
+    <section id="impact" class="border-y border-slate-200 bg-white py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Featured Case Studies</span>
+                <h2 class="mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                    Selected Product & Business Impact
+                </h2>
+                <p class="mt-3 text-slate-600">
+                    High-impact initiatives across agentic innovation, cloud modernisation, commercial AI delivery, and cross-platform interoperability.
+                </p>
+            </div>
+
+            <div class="mt-12 grid gap-6 md:grid-cols-2">
+                <!-- Case Study 1 -->
+                <article class="reveal group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition duration-300 hover:border-brand-sky/50 hover:bg-white hover:shadow-lg">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-100 text-brand-sky">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-brand-sky">1 Week → 1 Day</span>
+                    </div>
+                    <h3 class="mt-5 text-xl font-bold text-navy">Accelerated Customer Onboarding</h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                        Reduced end-to-end Data Lake and Snowflake onboarding from one week to one day by driving the Data & Analytics Agentic Platform (DAP), consolidating manual workflows into a governed self-service interface.
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">DAP Agentic Platform</span>
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Snowflake</span>
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Self-Service Governance</span>
+                    </div>
+                </article>
+
+                <!-- Case Study 2 -->
+                <article class="reveal group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition duration-300 hover:border-brand-teal/50 hover:bg-white hover:shadow-lg">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-100 text-brand-teal">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-brand-teal">$255.6MM Value</span>
+                    </div>
+                    <h3 class="mt-5 text-xl font-bold text-navy">Commercial & Benefits Realisation</h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                        Enabled five AI/ML business use cases associated with $255.6MM in business value by partnering with AI/ML teams to operationalise models and publish outputs through enterprise data capabilities.
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">5 AI/ML Use Cases</span>
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Enterprise Operationalisation</span>
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">KPI Reporting</span>
+                    </div>
+                </article>
+
+                <!-- Case Study 3 -->
+                <article class="reveal group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition duration-300 hover:border-brand-sky/50 hover:bg-white hover:shadow-lg">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-100 text-brand-sky">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                            </svg>
+                        </div>
+                        <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-brand-sky">500+ Datasets</span>
+                    </div>
+                    <h3 class="mt-5 text-xl font-bold text-navy">Enterprise Modernisation & Integration</h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                        Led the CCB Business Banking Horton exit and migration of 500+ enterprise datasets from on-premises/Hadoop environments to AWS, coordinating large-scale change across platform stakeholders.
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Horton Exit</span>
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Hadoop to AWS</span>
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Change Governance</span>
+                    </div>
+                </article>
+
+                <!-- Case Study 4 -->
+                <article class="reveal group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition duration-300 hover:border-brand-teal/50 hover:bg-white hover:shadow-lg">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-100 text-brand-teal">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                            </svg>
+                        </div>
+                        <span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-brand-teal">Open Table Standards</span>
+                    </div>
+                    <h3 class="mt-5 text-xl font-bold text-navy">Cross-Platform Interoperability</h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                        Drove alignment for Apache Iceberg REST Catalog integration across CCB Data Lake, Snowflake, and Databricks to advance metadata standardisation and seamless multi-engine consumption.
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Apache Iceberg REST Catalog</span>
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Databricks</span>
+                        <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">Metadata Standardisation</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Expertise Section -->
+    <section id="skills" class="py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-sky">Capabilities & Stack</span>
+                    <h2 class="mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                        Skills & Expertise
+                    </h2>
+                </div>
+                <!-- Interactive Filter Tabs -->
+                <div class="flex flex-wrap gap-2" role="tablist">
+                    <button onclick="filterSkills('all', this)" class="skill-tab rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white transition">All</button>
+                    <button onclick="filterSkills('leadership', this)" class="skill-tab rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Leadership</button>
+                    <button onclick="filterSkills('cloud', this)" class="skill-tab rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Cloud & Data</button>
+                    <button onclick="filterSkills('engineering', this)" class="skill-tab rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Analytics & Eng</button>
+                </div>
+            </div>
+
+            <div class="mt-10 grid gap-6 md:grid-cols-2">
+                <!-- Category 1: Core Product & Leadership -->
+                <div data-category="leadership" class="skill-card reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-2">
+                    <h3 class="flex items-center gap-2 text-lg font-bold text-navy">
+                        <span class="h-2.5 w-2.5 rounded-full bg-brand-sky"></span>
+                        Core Product & Leadership
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2.5">
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Product Vision & Multi-Team Roadmaps</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">OKRs & Quarterly (PI) Objectives</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Backlog Prioritisation & Delegation</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Agile Methodology & Tools</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Benefits Realisation & KPI Reporting</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Executive Storytelling & Stakeholder Alignment</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Access, Change & Control Governance</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Reliability, Resilience & Risk Prioritisation</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Business Readiness & Adoption</span>
+                        <span class="rounded-lg bg-sky-50 px-3 py-1.5 text-sm font-semibold text-brand-sky ring-1 ring-sky-200">Governed AI & Agentic Innovation</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Customer Centricity & Self-Service Enablement</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Business & Commercial Insight</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Coaching, Feedback & Mentoring</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Data Literacy & Platform Lifecycle Management</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Cloud & Data Platforms -->
+                <div data-category="cloud" class="skill-card reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <h3 class="flex items-center gap-2 text-lg font-bold text-navy">
+                        <span class="h-2.5 w-2.5 rounded-full bg-brand-teal"></span>
+                        Cloud & Data Platforms
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2.5">
+                        <span class="rounded-lg bg-teal-50/70 px-3 py-1.5 text-sm font-medium text-teal-900 ring-1 ring-teal-200">AWS (S3, Glue, Lake Formation)</span>
+                        <span class="rounded-lg bg-teal-50/70 px-3 py-1.5 text-sm font-medium text-teal-900 ring-1 ring-teal-200">Snowflake</span>
+                        <span class="rounded-lg bg-teal-50/70 px-3 py-1.5 text-sm font-medium text-teal-900 ring-1 ring-teal-200">Databricks</span>
+                        <span class="rounded-lg bg-teal-50/70 px-3 py-1.5 text-sm font-medium text-teal-900 ring-1 ring-teal-200">Apache Iceberg</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Analytics & Data Management -->
+                <div data-category="engineering" class="skill-card reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <h3 class="flex items-center gap-2 text-lg font-bold text-navy">
+                        <span class="h-2.5 w-2.5 rounded-full bg-indigo-500"></span>
+                        Analytics & Data Management
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2.5">
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Tableau</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Grafana</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">SQL-based Reporting</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">DataHub</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Data Catalogue</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Data Lifecycle Management</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Sigma Computing (Working Knowledge)</span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Data Modelling & Engineering -->
+                <div data-category="engineering" class="skill-card reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-2">
+                    <h3 class="flex items-center gap-2 text-lg font-bold text-navy">
+                        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                        Data Modelling & Engineering
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2.5">
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Erwin</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Sage</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">FIBO Concepts</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Python</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">SQL</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">PySpark</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Ab Initio</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Informatica</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">Terraform</span>
+                        <span class="rounded-lg bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">CI/CD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Timeline / Experience Section -->
+    <section id="experience" class="border-y border-slate-200 bg-white py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Career Journey</span>
+                <h2 class="mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                    Professional Experience
+                </h2>
+            </div>
+
+            <div class="relative mt-12 space-y-8 border-l-2 border-slate-200 pl-6 sm:pl-8">
+                <!-- Role 1: JPMorgan Chase VP -->
+                <div class="reveal relative rounded-2xl border border-slate-200 bg-slate-50/60 p-6 sm:p-7">
+                    <span class="absolute -left-[33px] top-7 h-4 w-4 rounded-full border-4 border-white bg-brand-sky shadow sm:-left-[41px]"></span>
+                    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-navy">JPMorgan Chase & Co.</h3>
+                            <p class="text-sm font-semibold text-brand-sky">Vice President – Product Owner, CCB Data Lake Platform</p>
+                        </div>
+                        <span class="inline-flex w-fit rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">June 2021 – Present</span>
+                    </div>
+
+                    <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-600">
+                        <li class="flex gap-2.5">
+                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-sky"></span>
+                            <span><strong>Multi-Team Product & OKR Ownership:</strong> Shape product vision, roadmaps, and delivery outcomes across 8 delivery pods; align team OKRs and quarterly (PI) objectives to enterprise technology strategy.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-sky"></span>
+                            <span><strong>Governed AI & Agentic Innovation:</strong> Drive DAP onboarding integration across Data Lake and Snowflake using domain-agent workflows, cutting onboarding from one week to one day.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-sky"></span>
+                            <span><strong>AI/ML Commercial Outcomes:</strong> Partner with AI/ML teams to operationalise models for enterprise consumption across five use cases associated with $255.6MM in business value.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-sky"></span>
+                            <span><strong>Cloud Migration & Interoperability:</strong> Owned the CCB Business Banking Horton exit (500+ datasets to AWS) and drove Apache Iceberg REST Catalog alignment across CCB Data Lake, Snowflake, and Databricks.</span>
+                        </li>
+                    </ul>
+
+                    <!-- Expandable Details -->
+                    <details class="mt-4 group">
+                        <summary class="cursor-pointer text-xs font-semibold text-brand-sky hover:underline">View additional leadership highlights</summary>
+                        <ul class="mt-3 space-y-2 border-t border-slate-200 pt-3 text-sm leading-relaxed text-slate-600">
+                            <li>• <strong>Executive Storytelling:</strong> Present product priorities, cross-team dependencies, and delivery progress to senior business and technology stakeholders.</li>
+                            <li>• <strong>Benefits Realisation:</strong> Deliver operational dashboards, KPI reporting, and analytical insights in Tableau and Grafana.</li>
+                            <li>• <strong>Platform Lifecycle & Discovery:</strong> Manage CCB-wide DataHub catalogue and lead agentic search/discovery capabilities.</li>
+                            <li>• <strong>Governance, Resilience & Coaching:</strong> Drive access governance, multi-region resiliency (MRR), risk prioritisation, and consumer office hours.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <!-- Role 2: Wells Fargo -->
+                <div class="reveal relative rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+                    <span class="absolute -left-[33px] top-7 h-4 w-4 rounded-full border-4 border-white bg-brand-teal shadow sm:-left-[41px]"></span>
+                    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-navy">Wells Fargo</h3>
+                            <p class="text-sm font-semibold text-brand-teal">Technology Lead</p>
+                        </div>
+                        <span class="inline-flex w-fit rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">March 2019 – June 2021</span>
+                    </div>
+                    <ul class="mt-4 space-y-2 text-sm leading-relaxed text-slate-600">
+                        <li class="flex gap-2.5">
+                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal"></span>
+                            <span>Led, coached, and mentored a team of 7 engineers on cloud/data platform initiatives, plus a separate team of 6 associates on enterprise data engineering delivery.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal"></span>
+                            <span>Introduced Terraform-based Infrastructure as Code and CI/CD automation, reducing deployment time by <strong>40%</strong> and improving release consistency.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal"></span>
+                            <span>Designed reusable Ab Initio ETL frameworks, led migration of legacy Informatica mappings, and applied Erwin/Sage modelling with FIBO concepts.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Role 3: JPMorgan Chase Senior Associate -->
+                <div class="reveal relative rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+                    <span class="absolute -left-[33px] top-7 h-4 w-4 rounded-full border-4 border-white bg-slate-400 shadow sm:-left-[41px]"></span>
+                    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-navy">JPMorgan Chase</h3>
+                            <p class="text-sm font-semibold text-slate-700">Senior Associate</p>
+                        </div>
+                        <span class="inline-flex w-fit rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">June 2013 – May 2019</span>
+                    </div>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                        Delivered enterprise data engineering solutions, Hadoop migration initiatives, and reusable ETL frameworks in a regulated financial services environment.
+                    </p>
+                </div>
+
+                <!-- Role 4: Infosys -->
+                <div class="reveal relative rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+                    <span class="absolute -left-[33px] top-7 h-4 w-4 rounded-full border-4 border-white bg-slate-400 shadow sm:-left-[41px]"></span>
+                    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-navy">Infosys</h3>
+                            <p class="text-sm font-semibold text-slate-700">Software Engineer</p>
+                        </div>
+                        <span class="inline-flex w-fit rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">July 2010 – June 2013</span>
+                    </div>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                        Delivered Informatica ETL solutions for Fidelity Investments and Capital One using Oracle, DB2, and UNIX scripting.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Education Section -->
+    <section id="education" class="py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-sky">Credentials</span>
+                <h2 class="mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                    Certifications & Education
+                </h2>
+            </div>
+
+            <div class="mt-10 grid gap-6 md:grid-cols-3">
+                <!-- Cert 1 -->
+                <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold text-navy">AWS Certified Cloud Practitioner</h3>
+                    <p class="mt-1 text-xs font-medium text-slate-500">Certification</p>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-brand-sky">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold text-navy">SnowPro Core</h3>
+                    <p class="mt-1 text-xs font-medium text-slate-500">Snowflake Certification</p>
+                </div>
+
+                <!-- Education -->
+                <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-brand-teal">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold text-navy">B.Tech, Electronics & Communication Engineering</h3>
+                    <p class="mt-1 text-xs font-medium text-slate-500">Biju Patnaik University of Technology</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact" class="bg-navy text-white">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+            <div class="flex flex-col justify-between gap-10 md:flex-row md:items-center">
+                <div class="max-w-lg">
+                    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Let’s Connect</h2>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                        Open to executive conversations on Enterprise Data & AI Platforms, governed modernisation, and product leadership.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a href="mailto:lipika.muni@gmail.com" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-sky px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-500">
+                        lipika.muni@gmail.com
+                    </a>
+                    <a href="tel:+918106736827" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-5 py-3 text-sm font-semibold text-white transition hover:border-teal-400">
+                        +91-8106736827
+                    </a>
+                    <a href="https://www.linkedin.com/in/lipika-muni-337109156" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A66C2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#004182]">
+                        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                        </svg>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row">
+                <p>&copy; 2026 Lipika Muni. All rights reserved.</p>
+                <p class="flex items-center gap-1.5">
+                    <svg class="h-3.5 w-3.5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Hyderabad, India
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIcon.setAttribute('d', isHidden
+                ? 'M4 6h16M4 12h16M4 18h16'
+                : 'M6 18L18 6M6 6l12 12'
+            );
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            });
+        });
+
+        // Clipboard copy helper with toast notification
+        function copyText(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('Unable to copy');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2500);
+        }
+
+        // Interactive Skills Filter
+        function filterSkills(category, btnEl) {
+            document.querySelectorAll('.skill-tab').forEach(tab => {
+                tab.classList.remove('bg-navy', 'text-white');
+                tab.classList.add('bg-white', 'text-slate-600', 'ring-1', 'ring-slate-200');
+            });
+            btnEl.classList.remove('bg-white', 'text-slate-600', 'ring-1', 'ring-slate-200');
+            btnEl.classList.add('bg-navy', 'text-white');
+
+            document.querySelectorAll('.skill-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
